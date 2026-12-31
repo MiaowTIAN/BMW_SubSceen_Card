@@ -155,6 +155,7 @@
     "wake_requires_rear_display_on": true,
     "rear_watch_daemon": true,
     "rear_watch_only_display1": true,
-    "reader_dex_self_heal": true
+    "reader_dex_self_heal": true,
+    "repo_owner": "MiaowTIAN"
   }
 }
