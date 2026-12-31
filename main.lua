@@ -6,7 +6,7 @@ local appearance=require('lib.appearance')
 local BASE='/data/adb/bmw-reareye-async-v3'
 local VERSION='356323106f9802ee41c1bad653149d339892275a55fabf0c3c8c802b3e3ef3ed'
 local KEY='749e3a09a331bb0c986a32ec059424d6dd97d79799d86811'
-local LABELS={check='云端检查',climate='空调',lights='闪灯',horn='鸣笛',lock='锁车',unlock='解锁',refresh='更新授权',rebind='重新绑定'}
+local LABELS={check='云端检查',climate='空调',lights='闪灯',horn='鸣笛',lock='锁车',unlock='解锁',refresh='登录 BMW 账号',rebind='重新绑定'}
 local AUTH_PHASES={AUTH_EXPIRED=true,AUTH_REJECTED=true,ACCESS_DENIED=true,AUTH_UNAVAILABLE=true,AUTH_SYNC_FAILED=true}
 local function quote(v) return "'"..tostring(v):gsub("'","'\\''").."'" end
 local function ensure(ctx)
@@ -96,7 +96,7 @@ local function describe(state,receipt,ctx)
         if ctx:now()/1000-receipt.received_at>20 then return '后台尚未开始，请运行runtime检查' end
         return '本机任务已排队，等待后台处理'
     end
-    if not state then return '请先运行setup或在更多页更新授权' end
+    if not state then return '请先运行setup或在更多页登录 BMW 账号' end
     local label=LABELS[state.action] or '请求'
     local phase=state.phase
     if (phase=='AUTO_SYNCING' or phase=='SYNCING' or phase=='CHECKING' or phase=='CLOUD_CHECKING' or phase=='SENDING' or phase=='ACCEPTED') and
@@ -105,10 +105,10 @@ local function describe(state,receipt,ctx)
     end
     local messages={REBOUND='已重新绑定当前车辆',AUTO_SYNCING='正在同步本机授权',SYNCING='正在更新本机授权，请稍候',AUTH_SYNC_FAILED='授权同步未完成，请先在App刷新登录',
         CHECKING='正在检查本机授权',CLOUD_CHECKING='正在读取宝马云端车辆状态',CLOUD_OK='车况查询通过，未发送控车指令',AUTH_READY='本机授权已更新',
-        CHECK_FAILED='车况查询未通过',CHECK_REQUIRED='请先更新授权，本次未控车',
+        CHECK_FAILED='车况查询未通过',CHECK_REQUIRED='请先登录 BMW 账号，本次未控车',
         AUTH_CONFIRMING='已请求主屏指纹验证，请在主屏验证指纹',AUTH_DENIED='指纹未通过，未发送解锁',
         REQUEST_COOLDOWN='请求暂缓，请稍后再试',RATE_LIMITED='云端请求频繁，请稍后再试',
-        RATE_STATE_UNAVAILABLE='等待状态不可用，本次未发送',BINDING_REQUIRED='请先运行setup或更新授权绑定车辆',
+        RATE_STATE_UNAVAILABLE='等待状态不可用，本次未发送',BINDING_REQUIRED='请先运行setup或登录 BMW 账号绑定车辆',
         BINDING_INVALID='车辆绑定记录不可用，本次未控车',ACCOUNT_CHANGED='账号与模块绑定不一致，未控车',
         ACCOUNT_UNAVAILABLE='无法确认当前账号，未控车',VEHICLE_UNAVAILABLE='尚未读取到车架号，请在setup_new参数填写vin',
         VEHICLE_AMBIGUOUS='缓存含多辆车，请在setup_new中明确指定vin',VEHICLE_SELECTION_MISMATCH='填写车架号与官方当前车辆不一致，未控车',HOST_INVALID='官方接口配置不可用，未控车',
@@ -180,7 +180,7 @@ local function vehicle_cache(_,_,ctx)
 end
 local function auth_info(_,_,ctx)
     local data=local_json(ctx,'auth_info.json')
-    if not data then return '暂无到期记录，请在更多页更新授权；不需要上传Token' end
+    if not data then return '暂无到期记录，请在更多页登录 BMW 账号；不需要上传Token' end
     local exp=bounded(data.expires_at,253402300799) and data.expires_at or 0
     local function label(value)
         if type(value)=='string' and #value<=40 and value:match('^[%d%s:+%-UTC]+$') then return value end
