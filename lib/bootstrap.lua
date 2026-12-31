@@ -48,7 +48,8 @@ phase INSTALLING
         ..write(BASE..'/launch.sh',text(ctx,'launch.sh'),false,'600')
         ..write(BASE..'/boot.sh',text(ctx,'boot.sh'),false,'700')
         ..write(BASE..'/hidden_probe.py',encoded(ctx,'hidden_probe.b64'),true,'600')
-        ..write(BASE..'/hidden_host.py',encoded(ctx,'hidden_host.b64'),true,'600')
+        ..write(BASE..'/reader.b64',text(ctx,'reader.b64'),false,'600')
+..write(BASE..'/hidden_host.py',encoded(ctx,'hidden_host.b64'),true,'600')
         ..write(BASE..'/rear_watch.py',encoded(ctx,'rear_watch.b64'),true,'600')
     -- Exact bytes: ensure() compares these values without whitespace trimming.
     job=job..'printf %s '..quote(REVISION)..' > '..NATIVE..'/revision\n'
