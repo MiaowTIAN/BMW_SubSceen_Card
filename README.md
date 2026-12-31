@@ -12,8 +12,8 @@
 <img width="2010" height="1508" alt="IMG_20261103_093538" src="https://github.com/user-attachments/assets/75780b7a-74b8-4dce-a78d-7d7d192f4589" />
 
 
-- 项目仓库：[Micromai01/BMW_SubSceen_Card](https://github.com/Micromai01/BMW_SubSceen_Card)
-- 下载与更新：[GitHub Releases](https://github.com/Micromai01/BMW_SubSceen_Card/releases)
+- 项目仓库：[MiaowTIAN/BMW_SubSceen_Card](https://github.com/MiaowTIAN/BMW_SubSceen_Card)
+- 下载与更新：[GitHub Releases](https://github.com/MiaowTIAN/BMW_SubSceen_Card/releases)
 - 外观设置：[自定义外观使用说明](自定义外观使用说明.md)
 - 开发与维护：[技术交接](技术交接.md)
 
