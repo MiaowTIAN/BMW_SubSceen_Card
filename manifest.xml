@@ -291,11 +291,11 @@
   <Button name="more_refresh" x="(0.500*#view_width)" y="(0.720*#view_height)" w="(0.145*#view_width)" h="(0.20*#view_height)" visibility="#page==1" touchable="true" interceptTouch="true" alignChildren="true" haptic="true">
     <Normal>
       <Image src="icons/refresh.png" x="(0.0725*#view_width-13.5*#s)" y="(0.005*#view_height)" w="(27*#s)" h="(27*#s)" touchable="false" />
-      <Text x="(0.0725*#view_width)" y="(0.15*#view_height)" size="(7*#s)" fontPath="/system/fonts/MiSansVF.ttf" color="#B7CAC5" touchable="false" align="center" text="更新授权" />
+      <Text x="(0.0725*#view_width)" y="(0.15*#view_height)" size="(7*#s)" fontPath="/system/fonts/MiSansVF.ttf" color="#B7CAC5" touchable="false" align="center" text="登录 BMW 账号" />
     </Normal>
     <Pressed>
       <Image src="icons/refresh_pressed.png" x="(0.0725*#view_width-13.5*#s)" y="(0.005*#view_height)" w="(27*#s)" h="(27*#s)" touchable="false" />
-      <Text x="(0.0725*#view_width)" y="(0.15*#view_height)" size="(7*#s)" fontPath="/system/fonts/MiSansVF.ttf" color="#8AC6FF" touchable="false" align="center" text="更新授权" />
+      <Text x="(0.0725*#view_width)" y="(0.15*#view_height)" size="(7*#s)" fontPath="/system/fonts/MiSansVF.ttf" color="#8AC6FF" touchable="false" align="center" text="登录 BMW 账号" />
     </Pressed>
     <Triggers>
       <Trigger action="up">
