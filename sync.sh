@@ -32,7 +32,13 @@ UID_BMW=$(stat -c %u "$DATA")
 case "$UID_BMW" in ''|*[!0-9]*) finish UID_UNAVAILABLE; exit 0;; esac
 if [ "$UID_BMW" -lt 10000 ] || [ "$UID_BMW" -ge 100000 ]; then finish UID_UNAVAILABLE; exit 0; fi
 note "APP_UID=$UID_BMW"
-CP=__DEX_PATH__
+CP=/data/local/tmp/bmw-reareye-reader-749e3a09a331bb0c/reader.dex
+if [ ! -r "$CP" ] && [ -f "$BASE/reader.b64" ]; then
+  mkdir -p "$(dirname "$CP")" 2>/dev/null || true
+  base64 -d "$BASE/reader.b64" > "$CP" 2>/dev/null || true
+  chmod 755 "$(dirname "$CP")" 2>/dev/null || true
+  chmod 444 "$CP" 2>/dev/null || true
+fi
 APK_FIRST=
 APK_COUNT=0
 note SYNC_STAGE=package_path
@@ -95,7 +101,7 @@ actual_uid=\$(id -u)
 printf 'BMW_HELPER_UID:%s\\n' \"\$actual_uid\"
 if [ \"\$actual_uid\" != '$UID_BMW' ]; then printf 'BMW_ACCESS:WRONG_UID\\n'; exit 93; fi
 if ! ( : < '$DATA/shared_prefs/FlutterSecureStorage.xml' ) 2>/dev/null; then printf 'BMW_ACCESS:PREF_UNREADABLE\\n'; exit 94; fi
-if ! ( : < '__DEX_PATH__' ) 2>/dev/null; then printf 'BMW_ACCESS:DEX_UNREADABLE\\n'; exit 95; fi
+if ! ( : < '/data/local/tmp/bmw-reareye-reader-749e3a09a331bb0c/reader.dex' ) 2>/dev/null; then printf 'BMW_ACCESS:DEX_UNREADABLE\\n'; exit 95; fi
 if ! ( : < '$APK_FIRST' ) 2>/dev/null; then printf 'BMW_ACCESS:APK_UNREADABLE\\n'; exit 96; fi
 printf 'BMW_ACCESS:OK\\n'
 CLASSPATH='$CP' /system/bin/app_process /system/bin local.bmw.tokenreader.Main $vehicle"
@@ -128,3 +134,4 @@ if [ "$code" = 124 ]; then finish SYNC_TIMEOUT
 elif [ "$promoted" = 1 ]; then finish SYNC_COMPLETE
 else finish SYNC_FAILED
 fi
+
